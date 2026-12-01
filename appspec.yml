@@ -1,0 +1,14 @@
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /opt/flask-rds-app
+hooks:
+  AfterInstall:
+    - location: scripts/install_deps.sh
+      timeout: 180
+      runas: root
+  ApplicationStart:
+    - location: scripts/start_app.sh
+      timeout: 60
+      runas: root
