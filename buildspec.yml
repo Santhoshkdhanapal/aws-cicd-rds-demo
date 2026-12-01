@@ -16,7 +16,7 @@ phases:
           --region "ap-south-2" \
           --instance-ids "i-00c1af44720b0a7ff" \
           --document-name "AWS-RunShellScript" \
-          --parameters '{"commands":["mkdir -p /opt/flask-rds-app","cd /opt/flask-rds-app","rm -rf repo && git clone https://github.com/Santhoshkdhanapal/aws-cicd-rds-demo.git repo","cp -r repo/* .","python3 -m venv venv && ./venv/bin/pip install -r requirements.txt","pkill -f \"/opt/flask-rds-app/venv/bin/python\" || true","sleep 1","nohup bash -c \"set -a; source /etc/environment; set +a; exec /opt/flask-rds-app/venv/bin/python /opt/flask-rds-app/app.py\" > /var/log/flask-app.log 2>&1 &"]}'
+          --parameters '{"commands":["mkdir -p /opt/flask-rds-app","cd /opt/flask-rds-app","rm -rf repo && git clone https://github.com/Santhoshkdhanapal/aws-cicd-rds-demo.git repo","cp -r repo/* .","python3 -m venv venv && ./venv/bin/pip install -r requirements.txt","pkill -9 -f app.py || true","sleep 2","nohup bash -c \"set -a; source /etc/environment; set +a; exec ./venv/bin/python app.py\" > /var/log/flask-app.log 2>&1 &"]}'
 artifacts:
   files:
     - '**/*'
